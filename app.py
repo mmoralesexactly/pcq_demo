@@ -89,11 +89,6 @@ with st.sidebar:
 if "history" not in st.session_state:
     st.session_state.history = []  # list of {timestamp, payload, status_code, data|error}
 
-# Prefill example values once
-if "company_website" not in st.session_state:
-    st.session_state.company_website = "example.com"
-if "company_name" not in st.session_state:
-    st.session_state.company_name = "Example Inc."
 
 # ---------- Input Form ----------
 with st.form("qualify_form", clear_on_submit=False):
@@ -108,16 +103,8 @@ with st.form("qualify_form", clear_on_submit=False):
         key="company_name",
         placeholder="Example Inc.",
     )
-    col_a, col_b = st.columns([1, 1])
-    with col_a:
-        submitted = st.form_submit_button("Submit", type="primary")
-    with col_b:
-        clear = st.form_submit_button("Clear Inputs")
+    submitted = st.form_submit_button("Submit", type="primary")
 
-if clear:
-    st.session_state.company_website = ""
-    st.session_state.company_name = ""
-    st.rerun()
 
 # ---------- Submit Logic ----------
 if submitted:
